@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AccessCheck by Judesk",
+  "short_name": "AccessCheck",
+  "version": "1.0.0",
+  "description": "Check webpage accessibility and understand detected issues — local scan, no server, no account.",
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "AccessCheck by Judesk"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "102"
+}

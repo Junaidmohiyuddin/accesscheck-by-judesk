@@ -1,0 +1,16 @@
+{
+  "name": "accesscheck-by-judesk",
+  "version": "1.0.0",
+  "description": "AccessCheck by Judesk: a free, local-first Chrome extension that audits webpage accessibility. No server, no account.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "icons": "node scripts/make-icons.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "jspdf": "^4.2.1"
+  },
+  "license": "MIT"
+}

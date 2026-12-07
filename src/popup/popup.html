@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AccessCheck by Judesk</title>
+<link rel="stylesheet" href="../../lib/fonts/fonts.css" />
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+<!-- Self-contained icon set (outline style, 24x24, stroke-based via currentColor).
+     Referenced with <use href="#icon-name">; no icon font or remote icon CDN. -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" focusable="false">
+  <defs>
+    <symbol id="icon-gear" viewBox="0 0 24 24">
+      <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M19.4 13.6a7.6 7.6 0 0 0 0-3.2l1.8-1.4-1.6-2.8-2.2.7a7.6 7.6 0 0 0-2.8-1.6l-.4-2.3H9.8l-.4 2.3a7.6 7.6 0 0 0-2.8 1.6l-2.2-.7-1.6 2.8 1.8 1.4a7.6 7.6 0 0 0 0 3.2l-1.8 1.4 1.6 2.8 2.2-.7a7.6 7.6 0 0 0 2.8 1.6l.4 2.3h4.4l.4-2.3a7.6 7.6 0 0 0 2.8-1.6l2.2.7 1.6-2.8-1.8-1.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M8 12.5l2.5 2.5 5.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 2v3.2M12 18.8V22M2 12h3.2M18.8 12H22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v11.5M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12A1.5 1.5 0 0 0 19.5 19v-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7M6.5 7l.8 11.3A1.6 1.6 0 0 0 8.9 20h6.2a1.6 1.6 0 0 0 1.6-1.7L17.5 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-findings" viewBox="0 0 24 24">
+      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9l5 5v9.5A1.5 1.5 0 0 1 18 20H5.5A1.5 1.5 0 0 1 4 18.5v-13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M8 12h8M8 15.5h8M8 8.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-structure" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="13" y="4" width="7" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="13" y="10" width="7" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="4" y="15" width="16" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="icon-contrast" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24">
+      <rect x="3" y="6.5" width="18" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M17.5 10h.01M6.5 13.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24">
+      <path d="M4 12a8 8 0 1 0 2.5-5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M3 4v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24">
+      <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="icon-bug" viewBox="0 0 24 24">
+      <path d="M9 7.5h6M8 4.5l1.5 2M16 4.5 14.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="7.5" y="7.5" width="9" height="10" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M7.5 11H4M20 11h-3.5M7.5 15H4.5M19.5 15H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M12 7.5v10" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <header class="app-header">
+    <img src="../../icons/icon48.png" alt="" class="logo" width="26" height="26" />
+    <div class="brand">
+      <span class="brand-name">AccessCheck<span class="brand-by"> by Judesk</span></span>
+    </div>
+    <button id="settingsBtn" class="icon-btn" aria-label="Open settings and about">
+      <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-gear"/></svg>
+    </button>
+  </header>
+
+  <section class="scan-bar">
+    <button id="scanBtn" class="primary-btn">
+      <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-scan"/></svg>
+      <span>Scan this page</span>
+    </button>
+    <p class="scan-scope" id="scanScope">Scans only the page open in this tab. Nothing is sent to a server.</p>
+    <p id="scanStatus" class="scan-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="summary" id="summarySection" hidden>
+    <div class="summary-counts" id="summaryCounts"></div>
+    <p class="summary-note">Automated results only. Not a certification of WCAG compliance.</p>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Result sections">
+    <button class="tab" id="tab-findings" role="tab" aria-selected="true" aria-controls="panel-findings">
+      <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-findings"/></svg>
+      <span>Findings</span>
+    </button>
+    <button class="tab" id="tab-structure" role="tab" aria-selected="false" aria-controls="panel-structure">
+      <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-structure"/></svg>
+      <span>Structure</span>
+    </button>
+    <button class="tab" id="tab-contrast" role="tab" aria-selected="false" aria-controls="panel-contrast">
+      <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-contrast"/></svg>
+      <span>Contrast</span>
+    </button>
+    <button class="tab" id="tab-keyboard" role="tab" aria-selected="false" aria-controls="panel-keyboard">
+      <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-keyboard"/></svg>
+      <span>Keyboard</span>
+    </button>
+    <button class="tab" id="tab-history" role="tab" aria-selected="false" aria-controls="panel-history">
+      <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-history"/></svg>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <main class="panels">
+
+    <section id="panel-findings" class="panel" role="tabpanel" aria-labelledby="tab-findings">
+      <div class="panel-actions">
+        <button id="exportHtmlBtn" class="secondary-btn" disabled>
+          <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#icon-download"/></svg>
+          Export HTML report
+        </button>
+        <button id="exportPdfBtn" class="secondary-btn" disabled>
+          <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#icon-download"/></svg>
+          Export PDF report
+        </button>
+      </div>
+      <ul id="findingsList" class="findings-list"></ul>
+      <p id="findingsEmpty" class="empty-note">Run a scan to see findings here.</p>
+    </section>
+
+    <section id="panel-structure" class="panel" role="tabpanel" aria-labelledby="tab-structure" hidden>
+      <div id="structureContent"></div>
+    </section>
+
+    <section id="panel-contrast" class="panel" role="tabpanel" aria-labelledby="tab-contrast" hidden>
+      <h2 class="panel-heading">Automated contrast scan</h2>
+      <ul id="contrastList" class="contrast-list"></ul>
+      <p id="contrastEmpty" class="empty-note">Run a scan to see automated contrast results.</p>
+
+      <h2 class="panel-heading">Manual color tester</h2>
+      <form id="manualContrastForm" class="manual-contrast-form">
+        <label for="fgColor">Foreground
+          <input type="color" id="fgColor" value="#000000" />
+        </label>
+        <label for="bgColor">Background
+          <input type="color" id="bgColor" value="#ffffff" />
+        </label>
+        <label for="textSize">Text size
+          <select id="textSize">
+            <option value="normal">Normal text</option>
+            <option value="large">Large text (≥18pt bold or ≥24pt)</option>
+          </select>
+        </label>
+        <button type="submit" class="secondary-btn">Check ratio</button>
+      </form>
+      <div id="manualContrastResult" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-keyboard" class="panel" role="tabpanel" aria-labelledby="tab-keyboard" hidden>
+      <h2 class="panel-heading">Guided keyboard review</h2>
+      <p>This opens a panel on the page itself. You test the page with your keyboard; the extension does not simulate key presses for you.</p>
+      <button id="startKeyboardBtn" class="primary-btn">
+        <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-keyboard"/></svg>
+        <span>Open guided review panel</span>
+      </button>
+    </section>
+
+    <section id="panel-history" class="panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="panel-actions">
+        <button id="clearHistoryBtn" class="secondary-btn">
+          <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#icon-trash"/></svg>
+          Clear all history
+        </button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <p id="historyEmpty" class="empty-note">No saved scans yet.</p>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <a href="https://judesktech.com/" target="_blank" rel="noopener">About Judesk Tech</a>
+    <span aria-hidden="true">·</span>
+    <a href="#" id="helpLink">Help</a>
+    <span aria-hidden="true">·</span>
+    <a href="#" id="privacyLink">Privacy</a>
+  </footer>
+
+  <div id="settingsPanel" class="settings-panel" hidden>
+    <div class="settings-panel-inner">
+      <div class="settings-panel-head">
+        <h2>Settings &amp; About</h2>
+        <button id="closeSettingsBtn" class="icon-btn" aria-label="Close settings">
+          <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+
+      <section>
+        <h3>Local scan history</h3>
+        <label class="checkbox-row">
+          <input type="checkbox" id="historyEnabledToggle" />
+          Save scan history on this device
+        </label>
+        <label class="field-row">
+          Keep up to
+          <input type="number" id="retentionLimitInput" min="1" max="500" style="width:4em" />
+          scans
+        </label>
+      </section>
+
+      <section>
+        <h3>About</h3>
+        <p><strong>AccessCheck by Judesk</strong> — Website Accessibility Auditor.</p>
+        <p>Developed by <a href="https://judesktech.com/" target="_blank" rel="noopener">Judesk Tech</a>.</p>
+        <p>Scans run locally in your browser. Nothing is transmitted to a server. Automated results do not certify WCAG or legal compliance.</p>
+        <p><a href="https://judesktech.com/services/wordpress-website-design/" target="_blank" rel="noopener">WordPress Website Design by Judesk Tech</a> (resource link — not required to use this extension)</p>
+      </section>
+
+      <section>
+        <h3>Contact &amp; support</h3>
+        <p>
+          <a href="https://judesktech.com/" target="_blank" rel="noopener">judesktech.com</a><br/>
+          <a href="mailto:info@judesktech.com">info@judesktech.com</a><br/>
+          <a href="tel:+12024908260">+1 202-490-8260</a>
+        </p>
+        <button id="reportBugBtn" class="secondary-btn">
+          <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-bug"/></svg>
+          Report a bug
+        </button>
+        <p class="settings-note">Opens your email app with a message addressed to Judesk Tech, prefilled with your extension version and browser details so nothing has to be typed from scratch. Nothing is sent until you press send yourself.</p>
+      </section>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../lib/jspdf.umd.min.js"></script>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

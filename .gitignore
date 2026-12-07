@@ -1,0 +1,12 @@
+node_modules/
+*.log
+
+# Vendored/generated binaries, restored with `npm run setup` and `npm run icons`
+lib/axe.min.js
+lib/jspdf.umd.min.js
+lib/fonts/*.woff2
+icons/*.png
+
+# Local dev/test artifacts, not part of the shipped extension
+test/popup-preview.html
+test/chrome-mock.js
