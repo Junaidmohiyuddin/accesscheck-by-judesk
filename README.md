@@ -1,8 +1,18 @@
 # AccessCheck by Judesk
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-brightgreen.svg)](manifest.json)
+[![Release](https://img.shields.io/github/v/release/Junaidmohiyuddin/accesscheck-by-judesk)](https://github.com/Junaidmohiyuddin/accesscheck-by-judesk/releases)
+
 A free, local-first Chrome extension that audits the accessibility of the webpage you're currently viewing. No server, no account, nothing about the pages you scan is ever transmitted anywhere.
 
 Developed and published by [Judesk Tech](https://judesktech.com/).
+
+## Screenshots
+
+| Findings | Contrast | Structure |
+|---|---|---|
+| ![Findings tab showing accessibility scan results](docs/screenshots/findings.jpg) | ![Contrast tab showing automated contrast scan results](docs/screenshots/contrast.jpg) | ![Structure tab showing page headings and landmarks](docs/screenshots/structure.jpg) |
 
 ## What it does
 
@@ -34,6 +44,7 @@ src/
   shared/                  Pure modules used by both the popup and the service worker
 scripts/                   Build helpers (icon generator, dev static server, vendor setup)
 store-assets/              Drafts for the Chrome Web Store listing, privacy policy, and support/product pages
+docs/screenshots/          Screenshots used in this README
 ```
 
 ## Setup
