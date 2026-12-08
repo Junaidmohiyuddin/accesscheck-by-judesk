@@ -3,8 +3,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-brightgreen.svg)](manifest.json)
 [![Release](https://img.shields.io/github/v/release/Junaidmohiyuddin/accesscheck-by-judesk)](https://github.com/Junaidmohiyuddin/accesscheck-by-judesk/releases)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/accesscheck-by-judesk/paehocaconojmbhccamoljonflmghoba)
 
 A free, local-first Chrome extension that audits the accessibility of the webpage you're currently viewing. No server, no account, nothing about the pages you scan is ever transmitted anywhere.
+
+**[Install it from the Chrome Web Store](https://chromewebstore.google.com/detail/accesscheck-by-judesk/paehocaconojmbhccamoljonflmghoba)**
 
 Developed and published by [Judesk Tech](https://judesktech.com/).
 
